@@ -14,13 +14,20 @@ JOKE = (
 )
 
 
+MAX_LENGTH = 200
+
+
 def main() -> None:
+    if len(JOKE) > MAX_LENGTH:
+        raise ValueError(f"joke is {len(JOKE)} code points, over the {MAX_LENGTH} limit")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as handle:
+    tmp_path = path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="") as handle:
         handle.write(JOKE)
-    os.chmod(path, 0o644)
+    os.chmod(tmp_path, 0o644)
+    os.replace(tmp_path, path)
 
 
 if __name__ == "__main__":
